@@ -1,0 +1,41 @@
+// use prisma-8
+
+enum Rol {
+  USER
+  ADMIN
+}
+
+enum Categoria {
+  PINTURA
+  DIBUJO
+  FOTOGRAFIA
+}
+
+model User {
+  id       Int     @id @default(autoincrement())
+  nombre   String
+  email    String  @unique
+  password String
+  rol      Rol     @default(USER)
+  cursos   Curso[]
+}
+
+model Curso {
+  id          Int       @id @default(autoincrement())
+  titulo      String
+  descripcion String
+  horas       Int
+  plazas      Int
+  imagenUrl   String?
+  categoria   Categoria
+  alumnos     User[]
+}
+
+model Inscripcion {
+  userId  Int
+  cursoId Int
+  user    User  @relation(fields: [userId], references: [id])
+  curso   Curso @relation(fields: [cursoId], references: [id])
+
+  @@id([userId, cursoId])
+}
