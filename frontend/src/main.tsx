@@ -7,6 +7,8 @@ import App from "./App";
 import { Inicio } from "./pages/Inicio";
 import { Registro } from "./pages/Registro";
 import { NoEncontrado } from "./pages/NoEncontrado";
+import { Catalogo } from "./pages/Catalogo";
+import { DetalleCurso } from "./pages/DetalleCurso";
 
 const router = createBrowserRouter([
   {
@@ -15,6 +17,8 @@ const router = createBrowserRouter([
     children: [
       { index: true, Component: Inicio },
       { path: "registro", Component: Registro },
+      { path: "cursos", Component: Catalogo },
+      { path: "cursos/:id", Component: DetalleCurso },
       { path: "*", Component: NoEncontrado },
     ],
   },
@@ -23,5 +27,5 @@ const router = createBrowserRouter([
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <RouterProvider router={router} />
-  </StrictMode>
+  </StrictMode>,
 );

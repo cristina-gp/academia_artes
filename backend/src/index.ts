@@ -2,6 +2,7 @@ import "dotenv/config";
 import express from "express";
 import cors from "cors";
 import authRouter from "./routers/auth.router.js";   
+import cursoRouter from "./routers/curso.router.js";
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -18,6 +19,7 @@ app.get("/api/salud", (req, res) => {
 });
 
 app.use("/api/auth", authRouter);  
+app.use("/api/cursos", cursoRouter); 
 
 app.listen(PORT, () => {
   console.log(`Servidor en http://localhost:${PORT}`);
