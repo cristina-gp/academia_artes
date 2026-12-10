@@ -13,6 +13,8 @@ export function Registro() {
       email: string;
       password: string;
     };
+    console.log(datos);
+
     try {
       setMensaje(await registrar(datos));
     } catch (error) {
@@ -24,11 +26,12 @@ export function Registro() {
 
   return (
     <form onSubmit={manejarEnvio} className="col-md-5 mx-auto">
-      <h1 className="mb-3">Crear cuenta</h1>
+      <h1 className="mb-3">Registrarse</h1>
       <label htmlFor="nombre" className="form-label mb-2">
         Nombre y apellidos
       </label>
       <input
+        name="nombre"
         type="text"
         className="form-control"
         id="nombre"
@@ -36,15 +39,19 @@ export function Registro() {
         required
       />
       <label htmlFor="email" className="form-label mb-2">
-        Email address
+        Correo electrónico
       </label>
       <input
+        name="email"
         type="email"
         className="form-control"
         id="email"
-        placeholder="nombre@eejemplo.com"
+        placeholder="nombre@ejemplo.com"
         required
       />
+      <label htmlFor="password" className="form-label mb-2">
+        Contraseña
+      </label>
       <input
         name="password"
         type="password"
