@@ -20,6 +20,11 @@ export async function obtenerCurso(id: string) {
   return data;
 }
 
+export async function crearCurso(datos: Record<string, string>) {
+  const { data } = await api.post("/cursos", datos);
+  return data;
+}
+
 export const NOMBRES_CATEGORIA: Record<string, string> = {
   PINTURA: "Pintura",
   DIBUJO: "Dibujo",
