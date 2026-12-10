@@ -1,6 +1,7 @@
 import bcrypt from "bcrypt";
 
-import { crearUsuarioModel } from "../models/user.model.js";
+import { crearUsuarioModel, buscarUsuarioModel } from "../models/user.model.js";
+import { crearToken } from "./token.service.js";
 
 export async function registrarService(datos: any) {
   const { nombre, email, password } = datos ?? {};
@@ -32,3 +33,29 @@ export async function registrarService(datos: any) {
     }
   }
 
+export async function loginService(datos: any) {
+  const { email, password } = datos ?? {};
+  if (!email || !password) {
+    return { status: 400, message: "Faltan el email o la contraseña" };
+  }
+
+  try {
+    const usuario = await buscarUsuarioModel(email);
+    if (!usuario) {
+      return { status: 401, message: "Email o contraseña incorrectos" };
+    }
+
+    const coincide = await bcrypt.compare(password, usuario.password);
+    if (!coincide) {
+      return { status: 401, message: "Email o contraseña incorrectos" };
+    }
+
+    const datosToken = { id: usuario.id, nombre: usuario.nombre, email: usuario.email, rol: usuario.rol };
+    const token = crearToken(datosToken);
+
+    return { status: 200, message: { token, usuario: datosToken } };
+  } catch (error) {
+    console.log(error);
+    return { status: 500, message: "Error en el servidor" };
+  }
+}
