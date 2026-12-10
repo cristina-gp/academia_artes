@@ -1,4 +1,5 @@
 import { useState, type SubmitEvent } from "react";
+import { Link } from "react-router";
 import axios from "axios";
 import { registrar } from "../services/auth.service";
 
@@ -62,6 +63,11 @@ export function Registro() {
       />
       <button className="btn btn-primary w-100">Crear cuenta</button>
       {mensaje && <p className="alert alert-info mt-3">{mensaje}</p>}
+      {mensaje === "Usuario registrado" && (
+        <Link to="/login" className="btn btn-success w-100 mt-2">
+          Entrar ahora
+        </Link>
+      )}
     </form>
   );
 }
