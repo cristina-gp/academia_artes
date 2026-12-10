@@ -26,6 +26,7 @@ export function Navbar({ usuario, onSalir }: Props) {
                 Panel
               </Link>
             )}
+             <Link className="nav-link text-white" to="/mis-cursos">Mis cursos</Link>   
             <span className="text-white">Hola, {usuario.nombre}</span>
             <button className="btn btn-outline-light btn-sm" onClick={onSalir}>
               Salir

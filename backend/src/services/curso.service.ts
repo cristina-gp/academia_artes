@@ -1,4 +1,4 @@
-import { buscarCursosModel, buscarCursoModel } from "../models/curso.model.js";
+import { buscarCursosModel, buscarCursoModel, crearCursoModel } from "../models/curso.model.js";
 
 export async function listarCursosService() {
   try {
@@ -19,5 +19,26 @@ export async function detalleCursoService(id: number) {
   } catch (error) {
     console.log(error);
     return { status: 500, message: "Error al buscar el curso" };
+  }
+}
+
+export async function crearCursoService(datos: any) {
+  const { titulo, descripcion, horas, plazas, categoria } = datos ?? {};
+  if (!titulo || !descripcion || !horas || !plazas || !categoria) {
+    return { status: 400, message: "Faltan datos del curso" };
+  }
+  try {
+    const curso = await crearCursoModel({
+      titulo, descripcion, categoria,
+      horas: Number(horas),      
+      plazas: Number(plazas),
+    });
+    return { status: 201, message: curso };
+  } catch (error: any) {
+    console.log(error);
+    if (error.sqlState === "23514" || error.code === "23514") {
+      return { status: 400, message: "Categoría no válida" };
+    }
+    return { status: 500, message: "Error al crear el curso" };
   }
 }

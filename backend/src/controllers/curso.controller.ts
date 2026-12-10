@@ -1,5 +1,5 @@
 import type { Request, Response } from "express";
-import { listarCursosService, detalleCursoService } from "../services/curso.service.js";
+import { listarCursosService, detalleCursoService, crearCursoService } from "../services/curso.service.js";
 
 export async function listarCursosController(req: Request, res: Response) {
   const respuesta = await listarCursosService();
@@ -8,5 +8,10 @@ export async function listarCursosController(req: Request, res: Response) {
 
 export async function detalleCursoController(req: Request, res: Response) {
   const respuesta = await detalleCursoService(Number(req.params.id));
+  res.status(respuesta.status).send(respuesta.message);
+}
+
+export async function crearCursoController(req: Request, res: Response) {
+  const respuesta = await crearCursoService(req.body);
   res.status(respuesta.status).send(respuesta.message);
 }
